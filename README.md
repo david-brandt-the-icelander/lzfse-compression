@@ -59,6 +59,7 @@ method are in [`docs/benchmarks`](docs/benchmarks/2026-11-15-owner-m1-pro-main.m
 | `bench/bench.c` | In-process benchmark against `libcompression` (`build/lzfse-bench`) |
 | `tests/` | Unit, round-trip, hostile-input, allocation and (on macOS) Apple interoperability tests |
 | `fuzz/` | libFuzzer targets for every decoder entry point |
+| `free-disk-space/` | A Rust program that frees disk space on a Mac and compresses files with this library (see [free-disk-space](#free-disk-space)) |
 
 ## How it is checked
 
@@ -71,6 +72,30 @@ method are in [`docs/benchmarks`](docs/benchmarks/2026-11-15-owner-m1-pro-main.m
   targets run on every push.
 - **Wide copies:** the decoder's fast copies check their room once per token and are tested against byte-by-byte
   versions, including that they never write past their slack.
+
+## free-disk-space
+
+[`free-disk-space/`](free-disk-space/) is a command-line program for macOS (APFS) that shows where the space goes,
+cleans caches and build output, deduplicates identical files into APFS clones, and compresses files in place with this
+library's decmpfs containers, verifying every file before it swaps the result in. It is this library's main user. It
+was a zazzle tool (`zazzle fs free-space`) until 2026-12-02 and is now a standalone binary, `free-disk-space`.
+
+Build, run and install on a Mac (Apple Silicon, Rust 1.90 or later; its `build.rs` compiles this repository's `src/`
+and `include/`, so nothing is fetched or vendored):
+
+```sh
+cd free-disk-space
+cargo build --release
+cp target/release/free-disk-space ~/.local/bin/    # any folder on your PATH
+free-disk-space top                                 # largest folders and files under ~, read-only
+free-disk-space clean all                           # dry run; add --apply to delete
+free-disk-space compress --sample 5                 # verify on a few files first
+```
+
+The [command reference](free-disk-space/README.md) lists every command. The crate is separate from the Makefile
+(`cargo test` in its folder runs its tests, on Linux too), and there is no release tarball or CI for it yet. Its agent
+skill is [`agents/skills/free-disk-space/SKILL.md`](agents/skills/free-disk-space/SKILL.md) and its design records are
+in the [zspace](.zazzcat-com/zspace.json).
 
 ## Design
 

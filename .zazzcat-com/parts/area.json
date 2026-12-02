@@ -1,0 +1,39 @@
+{
+  "kind": "area",
+  "title": "lzfse-compression",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "lzfse-compression",
+      "summary": "An LZFSE implementation in C that is faster than Apple's, with its tests, fuzz targets and benchmark, and free-disk-space, a Rust program for a Mac that compresses files with the library.",
+      "purpose": "Holds the C library (src/, include/lzfse_zazzcat.h, built by the Makefile into build/), its command-line tool (tools/), tests (tests/), fuzz targets (fuzz/), benchmark (bench/), design notes (docs/) and the zizd pipeline (.zazzle/zizd). free-disk-space/ is a Cargo project of its own that compiles the library's sources in; it moved here from the zazzle repository on 2026-12-02 because it is the library's main user. Only free-disk-space and its skill are described in this zspace so far; the library is described by README.md, AGENTS.md and docs/DESIGN.md.",
+      "boundaries": [
+        "The library is built by the Makefile and never depends on free-disk-space; the Makefile's targets do not build or test the Rust crate.",
+        "The zspace checker and the skills that write its documents are in the cyberspace-explorer and human-assisted-software-development repositories and are not copied here."
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "README.md",
+          "symbol": "What is in the box"
+        },
+        {
+          "path": "AGENTS.md"
+        },
+        {
+          "path": "free-disk-space/Cargo.toml",
+          "symbol": "package"
+        },
+        {
+          "path": "free-disk-space/build.rs"
+        }
+      ],
+      "links": [
+        {
+          "label": "Agent instructions",
+          "path": "AGENTS.md"
+        }
+      ]
+    }
+  ]
+}

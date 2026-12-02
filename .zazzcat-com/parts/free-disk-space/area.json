@@ -1,0 +1,33 @@
+{
+  "kind": "area",
+  "title": "free-disk-space",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "free-disk-space",
+      "summary": "The free-disk-space crate: one command-line binary that reclaims disk space on a Mac (APFS) by cleanups, a resumable compression scan, verified in-place compression (and decompression on request), clone dedupe and an optional background daemon, and shows where the space goes.",
+      "purpose": "Holds the crate's manifest (Cargo.toml), its README for the people who install and use it, and its code in src/. It builds one binary, free-disk-space, as a Cargo project of its own (free-disk-space/Cargo.toml, not part of the library's Makefile build); the binary installs its own launchd login item when asked.",
+      "boundaries": [
+        "Release packaging is not here: the binary is built with cargo on a Mac; there is no release script, tarball, signing or Homebrew formula yet. It was a zazzle tool (`zazzle fs free-space`) until 2026-12-02, when the owner moved it here.",
+        "The C library it compiles in is this repository's own src/ and include/, built by build.rs; the Makefile's library targets do not build or test this crate.",
+        "The agent skill that tells coding agents how to use the binary is agents/skills/free-disk-space/SKILL.md.",
+        "It is one independent utility of the toolbox; it shares no code with the other tools."
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "free-disk-space/Cargo.toml",
+          "symbol": "package"
+        },
+        {
+          "path": "free-disk-space/README.md",
+          "symbol": "free-disk-space"
+        },
+        {
+          "path": "free-disk-space/src/main.rs",
+          "symbol": "Cli"
+        }
+      ]
+    }
+  ]
+}

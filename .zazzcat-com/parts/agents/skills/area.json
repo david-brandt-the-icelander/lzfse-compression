@@ -1,0 +1,22 @@
+{
+  "kind": "area",
+  "title": "Skills",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "Skills",
+      "summary": "One SKILL.md per program an agent uses; today only free-disk-space.",
+      "purpose": "Each subfolder is one skill, named after its directory, with frontmatter an agent matches a task against and short imperative steps. AGENTS.md lists them.",
+      "boundaries": [
+        "A skill wraps its program; what the program does is documented in the program's own area."
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "Skills"
+        }
+      ]
+    }
+  ]
+}
