@@ -1,7 +1,7 @@
 {
   "kind": "verification",
   "title": "free-disk-space verification",
-  "description": "How the binary's behavior is checked. The unit tests sit at the end of each module and run within cargo test in free-disk-space/ on Linux (no CI is set up for this crate yet) and on the owner's Mac. Each test runs in a testkit::Sandbox: a private HOME and state file, and a bin directory that FDS_TOOLS points the absolute tool paths at, so xattr, lsof, ps, launchctl and the rest are shell-script fakes. Several compress and dedupe tests are compiled only off macOS and so run only on Linux (see their entities). Run them as a non-root user, or the permission tests cannot fail the way they should. Run one with `cargo test -p free-disk-space <test name>` in src/macos.",
+  "description": "How the binary's behavior is checked. The unit tests sit at the end of each module and run within cargo test in free-disk-space/ on Linux (CI: zazzcat-zizd's pipeline david-brandt-the-icelander/lzfse-compression:free-disk-space, lint, test and msrv, since 2026-12-02) and on the owner's Mac. Each test runs in a testkit::Sandbox: a private HOME and state file, and a bin directory that FDS_TOOLS points the absolute tool paths at, so xattr, lsof, ps, launchctl and the rest are shell-script fakes. Several compress and dedupe tests are compiled only off macOS and so run only on Linux (see their entities). Run them as a non-root user, or the permission tests cannot fail the way they should. Run one with `cargo test -p free-disk-space <test name>` in src/macos.",
   "entities": [
     {
       "id": "scan",
