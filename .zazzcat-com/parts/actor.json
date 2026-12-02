@@ -1,0 +1,80 @@
+{
+  "kind": "actor",
+  "title": "Actors",
+  "description": "The people and outside systems free-disk-space is for.",
+  "sources": [
+    {
+      "path": "free-disk-space/README.md",
+      "symbol": "free-disk-space"
+    },
+    {
+      "path": "agents/skills/free-disk-space/SKILL.md",
+      "symbol": "SKILL.md"
+    }
+  ],
+  "entities": [
+    {
+      "id": "coding-agent",
+      "name": "Coding agent",
+      "description": "An AI coding agent, such as Claude Code, that works in the developer's session and runs the free-disk-space binary in a shell when the developer asks it to free space.",
+      "sources": [
+        {
+          "path": "agents/skills/free-disk-space/SKILL.md",
+          "symbol": "SKILL.md"
+        }
+      ],
+      "actorKind": "agent",
+      "goals": [
+        "To repair nothing and delete nothing the developer did not authorize while freeing disk space for them, and to report truthfully: [free-disk-space skill](agents/skills/free-disk-space#use-case), `free-space-for-developer`."
+      ],
+      "details": "Evidence: `agents/skills/free-disk-space/SKILL.md`, written to an agent. It runs the same binary as the developer and the tool does not tell them apart; the skill's rules do.",
+      "reach": [
+        "A shell in the developer's session on their Mac, where it runs `free-disk-space` with the developer's permissions."
+      ],
+      "notToBeConfusedWith": [
+        "The [Developer](.#actor/developer), who authorizes what the agent changes and decides on the background daemon."
+      ]
+    },
+    {
+      "id": "developer",
+      "name": "Developer",
+      "description": "A person who builds and runs free-disk-space on their own Mac to find where the space goes, clean it and compress or deduplicate files, directly or through a coding agent.",
+      "sources": [
+        {
+          "path": "free-disk-space/README.md",
+          "symbol": "free-disk-space"
+        },
+        {
+          "path": "free-disk-space/src/main.rs",
+          "symbol": "Cli"
+        }
+      ],
+      "actorKind": "person",
+      "goals": [
+        "To get disk space back without losing anything they need, and not run out again: [free-disk-space journey](free-disk-space#user-journey), `reclaim-and-keep-space`; [use cases](free-disk-space/src#use-case).",
+        "To decide what a coding agent may change on their Mac when it frees space for them: [free-disk-space skill](agents/skills/free-disk-space#use-case), `free-space-for-developer`."
+      ],
+      "details": "Evidence: `free-disk-space/README.md` (build, run and install on macOS) and `free-disk-space/src/main.rs` (the command line).",
+      "reach": [
+        "A terminal on their own Apple Silicon Mac (APFS), with the binary built from this repository; Linux builds and tests only the code that does not need APFS."
+      ],
+      "notToBeConfusedWith": [
+        "The [Coding agent](.#actor/coding-agent), which runs the same binary in the developer's session and acts only on what the developer authorizes."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "free-disk-space/src#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "free-disk-space#user-journey",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "agents/skills/free-disk-space#use-case",
+      "relationship": "Serves this actor."
+    }
+  ]
+}

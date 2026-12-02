@@ -1,0 +1,9 @@
+{
+  "$schema": "https://zazzcat.com/pearls/zspace/1/draft/6/zspace.schema.json",
+  "zspace": 1,
+  "draft": 6,
+  "name": "lzfse-compression",
+  "documents": {
+    "directory": "parts"
+  }
+}

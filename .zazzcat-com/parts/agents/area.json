@@ -1,0 +1,22 @@
+{
+  "kind": "area",
+  "title": "Agent documents",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "Agent documents",
+      "summary": "The skills that tell a coding agent how to use this repository's programs.",
+      "purpose": "Holds skills/, one subfolder per skill; today only free-disk-space.",
+      "boundaries": [
+        "The skill wraps the free-disk-space binary; what the binary does is documented in the free-disk-space area."
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "Skills"
+        }
+      ]
+    }
+  ]
+}
