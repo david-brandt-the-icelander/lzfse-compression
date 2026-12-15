@@ -1,9 +1,9 @@
 [package]
 name = "free-disk-space"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.90"
-license = "Unlicense"
+license = "BSD-3-Clause"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock"] }

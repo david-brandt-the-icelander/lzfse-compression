@@ -106,4 +106,4 @@ design; none of its code was copied.
 
 ## License
 
-[MPL-2.0](LICENSE).
+[BSD-3-Clause](LICENSE).
