@@ -5,3 +5,7 @@
 .clangd
 m?-report.md
 target/
+
+# Private local tooling metadata.
+.zazzle/
+.zazzcat-com/

@@ -77,8 +77,7 @@ method are in [`docs/benchmarks`](docs/benchmarks/2026-11-15-owner-m1-pro-main.m
 
 [`free-disk-space/`](free-disk-space/) is a command-line program for macOS (APFS) that shows where the space goes,
 cleans caches and build output, deduplicates identical files into APFS clones, and compresses files in place with this
-library's decmpfs containers, verifying every file before it swaps the result in. It is this library's main user. It
-was a zazzle tool (`zazzle fs free-space`) until 2026-12-02 and is now a standalone binary, `free-disk-space`.
+library's decmpfs containers, verifying every file before it swaps the result in. It is this library's main user.
 
 Build, run and install on a Mac (Apple Silicon, Rust 1.90 or later; its `build.rs` compiles this repository's `src/`
 and `include/`, so nothing is fetched or vendored):
@@ -94,8 +93,7 @@ free-disk-space compress --sample 5                 # verify on a few files firs
 
 The [command reference](free-disk-space/README.md) lists every command. The crate is separate from the Makefile
 (`cargo test` in its folder runs its tests, on Linux too), and there is no release tarball or CI for it yet. Its agent
-skill is [`agents/skills/free-disk-space/SKILL.md`](agents/skills/free-disk-space/SKILL.md) and its design records are
-in the [zspace](.zazzcat-com/zspace.json).
+skill is [`agents/skills/free-disk-space/SKILL.md`](agents/skills/free-disk-space/SKILL.md).
 
 ## Design
 
@@ -106,4 +104,5 @@ design; none of its code was copied.
 
 ## License
 
-[BSD-3-Clause](LICENSE).
+[BSD-3-Clause](LICENSE). The separate free-disk-space tool uses third-party Rust dependencies;
+see its [dependency license audit](free-disk-space/DEPENDENCY_LICENSE_AUDIT.md), including the note on Apple SDK bindings.

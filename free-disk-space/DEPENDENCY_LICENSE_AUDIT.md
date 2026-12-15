@@ -102,4 +102,10 @@ Snapshot of Cargo.lock at the BSD relicensing change. All registry archives were
 
 The SPDX expressions list alternatives using `OR` (legacy `/` also indicates alternatives); `AND` requires both terms. The bundled SQLite C source is public domain according to its upstream. cfg_aliases includes a separate `NOTICES.md`, reproduced in the notice file. Some objc2-family crate archives do not contain the upstream repository-level license text; their upstream license document acknowledges possible Apple SDK derivation. Obtain appropriate review for SDK-derived material before claiming distribution compliance.
 
+## Apple SDK bindings and Apple’s use of this project
+
+On macOS, the locked `ctrlc` dependency brings in `dispatch2`, `block2`, `objc2` and `objc2-encode`. The objc2 project says that its bindings are derived, in whole or in part, from Apple SDKs and that it is uncertain how Apple's SDK terms apply to distributing such derived bindings. This is an upstream provenance question, not a restriction imposed by this project. See [objc2’s license explanation](https://github.com/madsmtm/objc2/blob/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/LICENSE.md) and the [Xcode and Apple SDKs Agreement](https://www.apple.com/legal/sla/docs/xcode.pdf); distributors should assess the terms applicable to their build and any third-party rights.
+
+Apple may use this project's own BSD-3-Clause code under that license, just as anyone else may. To the extent Apple owns or has independently licensed rights in its SDKs, it does not need this project to grant those rights back to it. This project cannot waive third-party rights or change the terms of dependencies, including the objc2-family crates. The C compression library built with `make` does not depend on the Rust `free-disk-space` crate or its Cargo dependencies.
+
 The notice file is a snapshot for this lockfile and target. Re-audit after changing dependencies, enabled features, target platform or toolchain. The Rust standard library, compiler runtime and platform SDKs are not enumerated by Cargo metadata.
